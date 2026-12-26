@@ -6,14 +6,16 @@
     birthday: { label: 'Happy birthday', maxPhotos: 6 },
     'thank-you': { label: 'Thank you', maxPhotos: 6 },
     sorry: { label: "I'm sorry", maxPhotos: 4 },
-    love: { label: 'I love you', maxPhotos: 4 }
+    love: { label: 'I love you', maxPhotos: 4 },
+    portrait: { label: 'Love portrait', maxPhotos: 1 }
   };
 
   var HEADLINES = {
     birthday: 'Happy birthday, {to}!',
     'thank-you': 'Thank you, {to}',
     sorry: "I'm sorry, {to}",
-    love: 'I love you, {to}'
+    love: 'I love you, {to}',
+    portrait: 'I love you, {to}'
   };
 
   var LETTERS = {
@@ -40,6 +42,12 @@
       'best friend': 'I love you, {to}. Not in a big loud way, but in the way that matters. I always want to hear how your day went.',
       family: 'I love you, {to}. You are the reason I know what love looks like. Thank you for being my safe place.',
       'someone special': 'I love you, {to}. I have been wanting to say it, so here it is, written for you. Take your time, and know that it is true.'
+    },
+    portrait: {
+      partner: 'I wrote “I love you” in 60 languages, and all of it turned into you. Look closely, {to} — every word in this picture is yours.',
+      'best friend': 'I wrote “I love you” in 60 languages, {to} — because one word was not enough for a friend like you.',
+      family: 'I wrote “I love you” in 60 languages, {to}. Every one of them is for you.',
+      'someone special': 'I wrote “I love you” in 60 languages, {to}. Take a closer look — it is all you.'
     }
   };
 
@@ -171,7 +179,8 @@
       relation: state.relation,
       headline: state.headline,
       message: state.message,
-      photos: state.photos
+      photos: state.photos,
+      portrait: state.portrait
     };
     return api('/api/gifts/' + state.id, { method: 'PUT', body: JSON.stringify(payload) })
       .then(function () {
@@ -291,6 +300,31 @@
       scheduleSave();
     });
 
+    if (giftType === 'portrait') {
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="pmode"]'), function (input) {
+        input.addEventListener('change', function () {
+          if (!this.checked) return;
+          state.portrait.mode = this.value;
+          $('phraseField').hidden = state.portrait.mode !== 'custom';
+          scheduleSave();
+        });
+      });
+      $('phrase').addEventListener('input', function () {
+        state.portrait.phrase = this.value;
+        scheduleSave();
+      });
+      $('clarity').addEventListener('input', function () {
+        state.portrait.clarity = Number(this.value);
+        $('clarityVal').textContent = this.value;
+        scheduleSave();
+      });
+      $('glow').addEventListener('input', function () {
+        state.portrait.glow = Number(this.value);
+        $('glowVal').textContent = this.value;
+        scheduleSave();
+      });
+    }
+
     $('publishBtn').addEventListener('click', async function () {
       var btn = this;
       btn.disabled = true;
@@ -329,6 +363,15 @@
     $('giftTitle').textContent = 'Make your ' + meta.label + ' gift';
     $('maxPhotos').textContent = meta.maxPhotos;
 
+    if (giftType === 'portrait') {
+      $('portraitBlock').hidden = false;
+      $('previewNum').textContent = '5';
+      $('photoStepTitle').textContent = 'Their photo';
+      $('photoStepHint').textContent = '(1 photo needed for the portrait)';
+      $('uploadLabelText').textContent = 'Add their photo';
+      $('photoInput').removeAttribute('multiple');
+    }
+
     var id = params.get('id');
     if (id) {
       try { state = await api('/api/gifts/' + encodeURIComponent(id)); } catch (err) { state = null; }
@@ -346,6 +389,19 @@
 
     letterTouched = state.message !== '' && state.message !== defaultLetter(state.relation, state.to);
     headlineTouched = state.headline !== '' && state.headline !== defaultHeadline(state.to);
+
+    if (!state.portrait) state.portrait = { mode: 'languages', phrase: '', clarity: 45, glow: 70 };
+
+    if (giftType === 'portrait') {
+      var modeRadio = document.querySelector('input[name="pmode"][value="' + state.portrait.mode + '"]');
+      if (modeRadio) modeRadio.checked = true;
+      $('phraseField').hidden = state.portrait.mode !== 'custom';
+      $('phrase').value = state.portrait.phrase || '';
+      $('clarity').value = state.portrait.clarity;
+      $('clarityVal').textContent = state.portrait.clarity;
+      $('glow').value = state.portrait.glow;
+      $('glowVal').textContent = state.portrait.glow;
+    }
 
     $('to').value = state.to;
     $('from').value = state.from;

@@ -58,17 +58,38 @@
     </div>
 
     <div class="step-block">
-      <h2><span class="num">3</span> Photos <span class="muted small">(optional, up to <span id="maxPhotos">4</span>)</span></h2>
+      <h2><span class="num">3</span> <span id="photoStepTitle">Photos</span> <span class="muted small" id="photoStepHint">(optional, up to <span id="maxPhotos">4</span>)</span></h2>
       <div id="photoGrid" class="photo-grid"></div>
       <label class="upload-label" id="uploadLabel">
-        <span aria-hidden="true">＋</span> Add photos
+        <span aria-hidden="true">＋</span> <span id="uploadLabelText">Add photos</span>
         <input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp" multiple>
       </label>
       <p class="muted small" style="margin-top:.6rem">JPG, PNG or WebP. Photos are resized on your device before upload.</p>
     </div>
 
+    <div class="step-block" id="portraitBlock" hidden>
+      <h2><span class="num">4</span> Portrait style</h2>
+      <div class="chips" role="radiogroup" aria-label="Portrait text">
+        <label class="chip"><input type="radio" name="pmode" value="languages" checked><span>“I love you” in 60 languages</span></label>
+        <label class="chip"><input type="radio" name="pmode" value="custom"><span>My own phrase</span></label>
+      </div>
+      <label class="field" id="phraseField" hidden style="margin-top:.9rem">
+        <span>Your phrase</span>
+        <input id="phrase" type="text" maxlength="48" placeholder="e.g. I love you, Aarav" autocomplete="off">
+      </label>
+      <label class="field" style="margin-top:.9rem">
+        <span>Photo clarity — <b id="clarityVal">45</b>%</span>
+        <input id="clarity" type="range" min="0" max="100" step="5" value="45">
+      </label>
+      <label class="field">
+        <span>Glow — <b id="glowVal">70</b>%</span>
+        <input id="glow" type="range" min="0" max="100" step="5" value="70">
+      </label>
+      <p class="muted small">Clarity adds a faint copy of the original photo under the words. Glow adds the neon halo.</p>
+    </div>
+
     <div class="step-block">
-      <h2><span class="num">4</span> Preview and send</h2>
+      <h2><span class="num" id="previewNum">4</span> Preview and send</h2>
       <p class="muted small">Check the preview on the right. When it looks right, publish and you will get a private link to share.</p>
       <button type="button" class="btn btn-primary" id="publishBtn">Publish and get my link</button>
       <p class="saved-note" id="savedNote" aria-live="polite"></p>

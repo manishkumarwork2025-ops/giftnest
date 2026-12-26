@@ -141,6 +141,7 @@ p { margin: 0 0 .75rem; }
 .theme-thank-you { --tint: #f6ead9; --accent: #b8432c; --accent-2: #e8b04b; }
 .theme-sorry { --tint: #e9e4ff; --accent: #6d4fd8; --accent-2: #a68bff; }
 .theme-love { --tint: #ffe1ec; --accent: #e0457b; --accent-2: #ff9ec4; }
+.theme-portrait { --tint: #ffe3ee; --accent: #d63384; --accent-2: #f5b971; }
 
 .section { padding: 3.5rem 0 1rem; }
 .section h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); }
@@ -289,6 +290,11 @@ p { margin: 0 0 .75rem; }
 .gift-body.theme-thank-you { --bg1: #fbf0df; --bg2: #f6e2cf; --accent: #b8432c; --accent-2: #e8b04b; --ink: #3d2219; }
 .gift-body.theme-sorry { --bg1: #171326; --bg2: #2a2145; --accent: #a68bff; --accent-2: #6d4fd8; --ink: #f3eeff; --ink-soft: #c9bfe8; --muted: #a99ecb; }
 .gift-body.theme-love { --bg1: #fff0f5; --bg2: #ffe0ec; --accent: #e0457b; --accent-2: #ff9ec4; --ink: #451c2b; }
+.gift-body.theme-portrait { --bg1: #0b0612; --bg2: #1c0f2c; --accent: #ff6bb5; --accent-2: #f5b971; --ink: #fff3fb; --ink-soft: #e3cfe8; --muted: #b9a3c9; }
+.gift-body.theme-portrait .eyebrow { color: var(--accent-2); }
+.gift-body.theme-portrait .btn-ghost { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.gift-body.theme-portrait .decor span { opacity: .35; }
+.gift-body.theme-portrait .preview-bar { background: #000; }
 
 .gift-body .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1.2rem 3rem; position: relative; z-index: 1; }
 
@@ -398,6 +404,15 @@ p { margin: 0 0 .75rem; }
 .big-heart.pop { animation: pop .4s ease; }
 .love-word { font-family: var(--serif); font-size: 1.3rem; min-height: 1.6em; }
 .love-count { font-size: .8rem; color: var(--muted); letter-spacing: .04em; }
+
+.portrait-wrap {
+  width: 100%; max-width: 420px; border-radius: 20px; overflow: hidden;
+  background: #0a0612; box-shadow: 0 24px 60px -20px rgba(255, 80, 170, .55);
+  margin: .4rem auto .9rem;
+}
+.portrait-canvas { display: block; width: 100%; height: auto; }
+.portrait-caption { font-family: var(--serif); font-size: 1.05rem; margin: .2rem 0 .9rem; }
+.portrait-actions { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; }
 
 .final-title { font-size: clamp(1.8rem, 6vw, 2.4rem); }
 .sign { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--ink-soft); margin: .6rem 0 1.4rem; }

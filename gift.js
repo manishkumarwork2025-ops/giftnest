@@ -38,6 +38,44 @@
     'Ich liebe dich', 'Saranghae', 'Aishiteru', 'Te quiero', 'Eu te amo'
   ];
 
+  // 60 ways to say "I love you" - used to paint the love portrait.
+  var LOVE_LANGS = [
+    'I love you', 'Main tumse pyaar karta hoon', "Je t'aime", 'Te amo', 'Ti amo',
+    'Ich liebe dich', 'Te quiero', 'Eu te amo', 'Ik hou van je', 'Jeg elsker dig',
+    'Jag älskar dig', 'Jeg elsker deg', 'Minä rakastan sinua', 'Kocham cię', 'Miluji tě',
+    'Ľúbim ťa', 'Szeretlek', 'Volim te', 'Ljubim te', 'Te iubesc',
+    'Obicham te', 'Ya tebya lyublyu', 'Ya tebe kokhayu', "S'agapo", 'Seni seviyorum',
+    'Ana uhibbuka', 'Ani ohev otakh', 'Doostet daram', 'Main tumse mohabbat karta hoon', 'Ami tomake bhalobashi',
+    'Main tenu pyaar karda haan', 'Naan unnai kaadhalippen', 'Nenu ninnu premistunnanu', 'Naanu ninnannu preetisuttene', 'Njan ninne snehikkunnu',
+    'Mi tujhya var prem karto', 'Hun tamne prem karu chhu', 'Ma timilai maya garchu', 'Mama oyāṭa ādareyi', 'Phom rak khun',
+    'Anh yêu em', 'Aku cinta kamu', 'Saya cintakan awak', 'Mahal kita', 'Wo ai ni',
+    'Aishiteru', 'Saranghae', 'Nakupenda', 'Ngiyakuthanda', 'Ek het jou lief',
+    'Mo ni ife re', 'Ina sonka', 'Ewedihalo', 'Waan ku jeclahay', 'Aroha ahau ki a koe',
+    'Aloha wau ia oe', 'Ég elska þig', 'Tá grá agam duit', "Rwy'n dy garu di", 'Te amo'
+  ];
+
+  function hslToRgb(h, s, l) {
+    var c = (1 - Math.abs(2 * l - 1)) * s;
+    var x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    var m = l - c / 2;
+    var r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; }
+    else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; }
+    else { r = c; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+  }
+
+  function portraitColor(lum, nx) {
+    var hue;
+    if (lum < 0.5) hue = 265 + (lum / 0.5) * 65;
+    else hue = 330 + ((lum - 0.5) / 0.5) * 70;
+    hue = ((hue + nx * 8) % 360 + 360) % 360;
+    return hslToRgb(hue, 0.85, 0.16 + lum * 0.64);
+  }
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -75,7 +113,7 @@
   }
 
   function decorate(decor, gift) {
-    var chars = { birthday: ['✦', '✧', '✿'], 'thank-you': ['✦', '❀', '✧'], sorry: ['✦', '☾', '✧'], love: ['♡', '♥', '✦'] }[gift.gift] || ['✦'];
+    var chars = { birthday: ['✦', '✧', '✿'], 'thank-you': ['✦', '❀', '✧'], sorry: ['✦', '☾', '✧'], love: ['♡', '♥', '✦'], portrait: ['♡', '✦', '♥'] }[gift.gift] || ['✦'];
     for (var i = 0; i < 14; i++) {
       var node = el('span', null, chars[i % chars.length]);
       node.style.left = Math.round(Math.random() * 100) + '%';
@@ -128,7 +166,7 @@
 
     scenes.push(introScene(gift, next));
     scenes.push(letterScene(gift, next));
-    if (gift.photos && gift.photos.length) scenes.push(photosScene(gift, next));
+    if (gift.photos && gift.photos.length && gift.gift !== 'portrait') scenes.push(photosScene(gift, next));
     scenes.push(momentScene(gift, next));
     scenes.push(finalScene(gift, function () { show(0); }));
 
@@ -264,9 +302,9 @@
 
   function momentScene(gift, next) {
     var sec = el('section', 'scene scene-moment');
-    var builders = { birthday: birthdayMoment, 'thank-you': thankyouMoment, sorry: sorryMoment, love: loveMoment };
-    (builders[gift.gift] || birthdayMoment)(sec, gift, next);
-    return { el: sec };
+    var builders = { birthday: birthdayMoment, 'thank-you': thankyouMoment, sorry: sorryMoment, love: loveMoment, portrait: portraitMoment };
+    var scene = (builders[gift.gift] || birthdayMoment)(sec, gift, next) || {};
+    return { el: sec, enter: scene.enter };
   }
 
   function continueButton(sec, next) {
@@ -395,6 +433,189 @@
       heart.classList.add('pop');
       burst(sec, 8);
     });
+  }
+
+  function portraitMoment(sec, gift, next) {
+    var opts = gift.portrait || {};
+    var phrases = (opts.mode === 'custom' && opts.phrase) ? [opts.phrase] : LOVE_LANGS;
+
+    sec.appendChild(el('p', 'eyebrow', 'Made of a thousand words'));
+
+    var wrap = el('div', 'portrait-wrap');
+    var canvas = document.createElement('canvas');
+    canvas.className = 'portrait-canvas';
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'A portrait of ' + (gift.to || 'you') + ' made of the words I love you in many languages');
+    wrap.appendChild(canvas);
+    sec.appendChild(wrap);
+
+    var caption = el('p', 'portrait-caption', opts.mode === 'custom' && opts.phrase ? '“' + opts.phrase + '”' : 'I love you, in 60 languages');
+    sec.appendChild(caption);
+
+    var row = el('div', 'portrait-actions');
+    var save = el('button', 'btn btn-ghost', 'Save image');
+    save.type = 'button';
+    save.hidden = true;
+    save.addEventListener('click', function () {
+      try {
+        var link = document.createElement('a');
+        link.download = 'love-portrait-' + (gift.to || 'you').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (err) {
+        caption.textContent = 'Long-press the picture to save it.';
+      }
+    });
+    var go = el('button', 'btn btn-primary', 'Continue');
+    go.type = 'button';
+    go.addEventListener('click', next);
+    row.appendChild(save);
+    row.appendChild(go);
+    sec.appendChild(row);
+
+    var started = false;
+
+    function enter() {
+      if (started) return;
+      started = true;
+
+      if (!gift.photos || !gift.photos.length) {
+        caption.textContent = 'This portrait needs a photo.';
+        return;
+      }
+
+      var img = new Image();
+      img.onload = function () {
+        var out = buildPortrait(img, opts, phrases);
+        paintPortrait(canvas, out, opts, function () { save.hidden = false; });
+      };
+      img.onerror = function () {
+        caption.textContent = 'We could not load the photo.';
+      };
+      img.src = gift.photos[0];
+    }
+
+    return { enter: enter };
+  }
+
+  function buildPortrait(img, opts, phrases) {
+    var W = 900;
+    var aspect = img.height / img.width;
+    var H = Math.round(W * Math.min(Math.max(aspect, 0.75), 1.45));
+
+    var sample = document.createElement('canvas');
+    sample.width = W;
+    sample.height = H;
+    var sctx = sample.getContext('2d');
+    sctx.imageSmoothingQuality = 'high';
+    var imgAspect = img.width / img.height;
+    var boxAspect = W / H;
+    var sx = 0, sy = 0, sw = img.width, sh = img.height;
+    if (imgAspect > boxAspect) { sw = img.height * boxAspect; sx = (img.width - sw) / 2; }
+    else { sh = img.width / boxAspect; sy = (img.height - sh) / 2; }
+    sctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+    var data = sctx.getImageData(0, 0, W, H).data;
+
+    var out = document.createElement('canvas');
+    out.width = W;
+    out.height = H;
+    var ctx = out.getContext('2d');
+    ctx.fillStyle = '#0a0612';
+    ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = 'top';
+
+    var fontSize = 12.5;
+    var lineHeight = fontSize * 1.18;
+    ctx.font = '700 ' + fontSize + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+
+    var phraseIdx = 0;
+
+    for (var y = 0; y < H; y += lineHeight) {
+      var x = 0;
+      var sampleY = Math.min(H - 1, Math.floor(y + fontSize * 0.5));
+      var ny = y / H;
+
+      while (x < W) {
+        var phrase = phrases[phraseIdx % phrases.length];
+        phraseIdx++;
+        var text = phrase + '   ';
+        var chunk = Math.max(1, Math.min(4, Math.floor(text.length / 4)));
+
+        for (var i = 0; i < text.length; i += chunk) {
+          if (x >= W) break;
+          var sub = text.slice(i, i + chunk);
+          var subW = ctx.measureText(sub).width;
+          var sampleX = Math.min(W - 1, Math.floor(x + subW * 0.5));
+          var idx = (sampleY * W + sampleX) * 4;
+          var r = data[idx], g = data[idx + 1], b = data[idx + 2];
+
+          var lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          lum = Math.pow(lum, 1 / 1.35);
+          lum = Math.max(0.04, Math.min(1, lum));
+
+          var rgb = portraitColor(lum, x / W);
+          ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+          ctx.globalAlpha = 0.3 + lum * 0.7;
+          ctx.fillText(sub, x, y);
+          x += subW;
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    var clarity = Math.max(0, Math.min(100, opts.clarity == null ? 45 : opts.clarity));
+    if (clarity > 0) {
+      ctx.globalAlpha = (clarity / 100) * 0.22;
+      ctx.drawImage(sample, 0, 0);
+      ctx.globalAlpha = 1;
+    }
+
+    return out;
+  }
+
+  function paintPortrait(display, out, opts, done) {
+    display.width = out.width;
+    display.height = out.height;
+    var ctx = display.getContext('2d');
+
+    var glow = document.createElement('canvas');
+    glow.width = Math.round(out.width / 2);
+    glow.height = Math.round(out.height / 2);
+    var gctx = glow.getContext('2d');
+    var glowLevel = Math.max(0, Math.min(100, opts.glow == null ? 70 : opts.glow));
+    gctx.filter = 'blur(' + Math.max(4, Math.round(glowLevel * 0.12)) + 'px) brightness(1.3) saturate(1.3)';
+    gctx.drawImage(out, 0, 0, glow.width, glow.height);
+    gctx.filter = 'none';
+
+    var start = null;
+    var DURATION = 1400;
+
+    function frame(now) {
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / DURATION);
+      var e = 1 - Math.pow(1 - t, 3);
+
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#0a0612';
+      ctx.fillRect(0, 0, display.width, display.height);
+
+      if (glowLevel > 0) {
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = e * Math.min(1, (glowLevel / 100) * 0.9);
+        ctx.drawImage(glow, 0, 0, display.width, display.height);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      ctx.globalAlpha = e;
+      ctx.drawImage(out, 0, 0);
+      ctx.globalAlpha = 1;
+
+      if (t < 1) requestAnimationFrame(frame);
+      else if (done) done();
+    }
+
+    requestAnimationFrame(frame);
   }
 
   function finalScene(gift, replay) {

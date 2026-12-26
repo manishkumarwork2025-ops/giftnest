@@ -26,6 +26,7 @@ Set a different port with `PORT=8080 node server.js`. To keep the data folder so
 | **Thank you** (`/create?gift=thank-you`) | Gift box → letter → photos → a wax-sealed envelope that opens → final card |
 | **I'm sorry** (`/create?gift=sorry`) | Gift box → letter → photos → "Will you forgive me?" where the No button keeps running away → final card |
 | **I love you** (`/create?gift=love`) | Gift box → letter → photos → a beating heart that cycles "I love you" in many languages → final card |
+| **Love portrait** (`/create?gift=portrait`) | Gift box → letter → their photo turned into a glowing text portrait made of "I love you" in 60 languages (or your own phrase), with a Save image button → final card |
 
 Pages:
 
@@ -98,4 +99,4 @@ Any host that runs Node: set the start command to `node server.js`, and make sur
 
 ## Version
 
-GiftNest v1.2.0 · build 2026-12-27 00:50 IST (shown in the page footer and in `/api/meta`).
+GiftNest v1.3.0 · build 2026-12-27 01:27 IST (shown in the page footer and in `/api/meta`).

@@ -19,8 +19,8 @@ const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const DB_FILE = path.join(DATA_DIR, 'gifts.json');
 
 const APP_NAME = 'GiftNest';
-const APP_VERSION = '1.2.0';
-const BUILD_STAMP = '2026-12-27 00:50 IST';
+const APP_VERSION = '1.3.0';
+const BUILD_STAMP = '2026-12-27 01:27 IST';
 
 // Only these files are served to the browser (server.js, package.json etc. stay private).
 const STATIC_FILES = {
@@ -41,6 +41,7 @@ const GIFT_TYPES = {
   'thank-you': { label: 'Thank you', price: 99, wasPrice: 299, maxPhotos: 6 },
   sorry: { label: "I'm sorry", price: 99, wasPrice: 299, maxPhotos: 4 },
   love: { label: 'I love you', price: 19, wasPrice: null, maxPhotos: 4 },
+  portrait: { label: 'Love portrait', price: 49, wasPrice: 149, maxPhotos: 1 },
 };
 
 const MIME = {
@@ -103,6 +104,7 @@ function publicGift(g) {
     headline: g.headline,
     message: g.message,
     photos: g.photos,
+    portrait: g.portrait || { mode: 'languages', phrase: '', clarity: 45, glow: 70 },
     published: !!g.published,
     createdAt: g.createdAt,
     publishedAt: g.publishedAt || null,
@@ -224,6 +226,7 @@ async function handleApi(req, res, pathname, url) {
           headline: '',
           message: '',
           photos: [],
+          portrait: { mode: 'languages', phrase: '', clarity: 45, glow: 70 },
           published: false,
           createdAt: new Date().toISOString(),
           publishedAt: null,
@@ -259,6 +262,13 @@ async function handleApi(req, res, pathname, url) {
           .filter((p) => typeof p === 'string' && /^\/uploads\/[a-f0-9]{16}\.(jpg|png|webp)$/.test(p))
           .slice(0, GIFT_TYPES[gift.gift].maxPhotos);
       }
+      if (body.portrait && typeof body.portrait === 'object') {
+        if (!gift.portrait) gift.portrait = { mode: 'languages', phrase: '', clarity: 45, glow: 70 };
+        if (body.portrait.mode === 'custom' || body.portrait.mode === 'languages') gift.portrait.mode = body.portrait.mode;
+        if (typeof body.portrait.phrase === 'string') gift.portrait.phrase = cleanString(body.portrait.phrase, 48);
+        if (Number.isFinite(body.portrait.clarity)) gift.portrait.clarity = Math.max(0, Math.min(100, Math.round(body.portrait.clarity)));
+        if (Number.isFinite(body.portrait.glow)) gift.portrait.glow = Math.max(0, Math.min(100, Math.round(body.portrait.glow)));
+      }
       saveDb();
       return json(res, 200, publicGift(gift));
     }
@@ -267,6 +277,9 @@ async function handleApi(req, res, pathname, url) {
       if (gift.published) return json(res, 200, publicGift(gift));
       if (!gift.to || !gift.from || !gift.message) {
         return json(res, 400, { error: 'Add their name, your name and your letter before publishing.' });
+      }
+      if (gift.gift === 'portrait' && !gift.photos.length) {
+        return json(res, 400, { error: 'Add their photo for the portrait before publishing.' });
       }
       gift.published = true;
       gift.publishedAt = new Date().toISOString();
