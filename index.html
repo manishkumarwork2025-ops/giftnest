@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GiftNest — a tiny world, made just for them</title>
+<meta name="description" content="Pick a gift, add your photos and words, and send one link. A personalised gift website for birthdays, thank-yous, apologies and love.">
+<meta name="theme-color" content="#fff8f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css?v=2">
+</head>
+<body class="page-home">
+
+<header class="site-header">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8c-2-3-6-2-5 0s5 0 5 0c0 0 3 2 5 0s-3-3-5 0z"/></svg></span> GiftNest</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#gifts">Gifts</a>
+    <a href="#how">How it works</a>
+    <a href="#faq">Questions</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">A tiny world, made just for them</p>
+    <h1>What do you want to tell them?</h1>
+    <p class="hero-sub">Pick a gift, add your photos and words, and send one link. It opens right on their phone — no app to install, no print, no fuss.</p>
+  </section>
+
+  <section id="gifts" class="gift-grid" aria-label="Gift types">
+    <a class="gift-card theme-birthday" href="/create?gift=birthday">
+      <span class="gift-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5" y="13" width="14" height="7" rx="2"/><rect x="8" y="9" width="8" height="4" rx="1.5"/><path d="M12 9V6"/><path d="M12 3.5c.9.9.9 1.8 0 2.7-.9-.9-.9-1.8 0-2.7z"/></svg></span>
+      <h2>Happy birthday</h2>
+      <p>A little birthday world with a cake to blow out, candles and your favourite photos.</p>
+      <p class="price"><strong>₹149</strong> <s>₹399</s> <span>one-time</span></p>
+      <span class="btn btn-primary">Make it</span>
+    </a>
+
+    <a class="gift-card theme-thank-you" href="/create?gift=thank-you">
+      <span class="gift-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3.5 7.5 12 13l8.5-5.5"/></svg></span>
+      <h2>Thank you</h2>
+      <p>A handwritten letter, sealed with wax, for someone who made your year better.</p>
+      <p class="price"><strong>₹99</strong> <s>₹299</s> <span>one-time</span></p>
+      <span class="btn btn-primary">Make it</span>
+    </a>
+
+    <a class="gift-card theme-sorry" href="/create?gift=sorry">
+      <span class="gift-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span>
+      <h2>I'm sorry</h2>
+      <p>A moonlit little world where they try to say no — and it keeps running away.</p>
+      <p class="price"><strong>₹99</strong> <s>₹299</s> <span>one-time</span></p>
+      <span class="btn btn-primary">Make it</span>
+    </a>
+
+    <a class="gift-card theme-love" href="/create?gift=love">
+      <span class="gift-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.7 13.2a4.5 4.5 0 0 1 6.4-6.4l.9.9.9-.9a4.5 4.5 0 0 1 6.4 6.4z"/></svg></span>
+      <h2>I love you</h2>
+      <p>Their name and your words, in a heart that beats in a dozen languages.</p>
+      <p class="price"><strong>₹19</strong> <span>one-time</span></p>
+      <span class="btn btn-primary">Make it</span>
+    </a>
+  </section>
+
+  <section id="mine" class="section wrap" hidden>
+    <h2>Gifts you started</h2>
+    <div id="mineList" class="mine-list"></div>
+  </section>
+
+  <section id="how" class="section wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps, about two minutes</h2>
+    <p class="section-lead">Free to make and preview. You pay only when you are ready to send it.</p>
+    <div class="steps">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h3>Make it yours</h3>
+        <p>Add their name, your photos and your words. A letter is already written if you are stuck.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h3>Preview it</h3>
+        <p>See the whole gift exactly as they will, on your phone, before you send anything.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h3>Send the link</h3>
+        <p>Share it on WhatsApp or anywhere. It opens in their browser — nothing to install.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section wrap">
+    <p class="eyebrow">Questions</p>
+    <h2>Good to know</h2>
+    <div class="faq">
+      <details>
+        <summary>Do they need to download anything?</summary>
+        <p>No. The gift opens in the browser on any phone or computer, like a normal link.</p>
+      </details>
+      <details>
+        <summary>Can I change the gift after publishing?</summary>
+        <p>Once you publish, the gift goes live and is final — so check everything in the preview first. Before that, you can change anything as often as you like.</p>
+      </details>
+      <details>
+        <summary>Who can see it?</summary>
+        <p>Only the people you send the link to. Gift pages are kept out of search engines and are not listed anywhere.</p>
+      </details>
+      <details>
+        <summary>How many photos can I add?</summary>
+        <p>Up to 6 in the Birthday and Thank-you gifts, and up to 4 in the Sorry and I-love-you gifts. Photos are optional in all of them.</p>
+      </details>
+      <details>
+        <summary>Who can I make one for?</summary>
+        <p>Your partner, your best friend, your family or someone special. You choose who they are first, and the ready-made letters change to match.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 GiftNest · Made in India</p>
+  <span class="build-stamp" id="buildStamp">GiftNest v1.0.0 · 2026-12-27 19:00 IST</span>
+</footer>
+
+<script src="/home.js?v=2"></script>
+</body>
+</html>
